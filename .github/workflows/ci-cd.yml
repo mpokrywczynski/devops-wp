@@ -1,0 +1,77 @@
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint - Dockerfile i PHP
+        run: |
+          docker run --rm -i hadolint/hadolint:v2.17.0 < Dockerfile
+          php -l theme/functions.php
+
+      - name: Build obrazu
+        run: docker build -t "$IMAGE:${{ github.sha }}" .
+
+      - name: Test - strona i CSS odpowiadają
+        run: |
+          cp .env.example .env
+          docker tag "$IMAGE:${{ github.sha }}" devops-wp:local
+          docker compose -f compose.yaml up -d --no-build --wait
+          docker compose -f compose.yaml exec -T wp wp core install --url=http://localhost:8080 \
+            --title=test --admin_user=admin --admin_password=test --admin_email=test@example.com --skip-email
+          docker compose -f compose.yaml exec -T wp wp theme activate devops-wp
+          curl -fsS -o /dev/null http://localhost:8080/
+          curl -fsS -o /dev/null http://localhost:8080/wp-content/themes/devops-wp/assets/css/main.min.css
+          echo "Strona i CSS odpowiadają 200"
+
+      - name: Skan obrazu - Trivy
+        run: |
+          docker save "$IMAGE:${{ github.sha }}" -o obraz.tar
+          docker run --rm -v "$PWD/obraz.tar:/obraz.tar" aquasec/trivy:0.77.0 image \
+            --input /obraz.tar --severity CRITICAL --ignore-unfixed --exit-code 1
+
+      - name: Publikacja do GHCR
+        if: github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:${{ github.sha }}"
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build CSS (tak samo jak w obrazie)
+        run: |
+          npm ci
+          npm run build
+          rm -rf theme/scss
+
+      - name: Wdrożenie motywu na Kylos przez FTPS
+        env:
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp
+          lftp --env-password -u "${{ secrets.FTP_USER }}" s6.kylos.pl -e "
+            set ftp:ssl-force true;
+            set ssl:verify-certificate yes;
+            mirror --reverse --delete --verbose theme/ /domains/devops.krywapo.kylos.pl/public_html/wp-content/themes/devops-wp/;
+            quit"

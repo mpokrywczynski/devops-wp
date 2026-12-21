@@ -1,0 +1,15 @@
+// Źródło stylów. CI kompiluje je do assets/css/main.min.css.
+$odstep: 1.5rem;
+
+.naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $odstep 0;
+}
+
+.stopka {
+  margin-top: $odstep * 2;
+  padding: $odstep 0;
+  font-size: 0.875rem;
+}

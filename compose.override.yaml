@@ -1,0 +1,6 @@
+# Tylko lokalnie (compose wczytuje ten plik sam): motyw z dysku zamiast z obrazu,
+# więc zmiany w theme/ widać od razu. CI używa samego compose.yaml.
+services:
+  wp:
+    volumes:
+      - ./theme:/var/www/html/wp-content/themes/devops-wp
