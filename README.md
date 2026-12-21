@@ -30,6 +30,28 @@ npm run watch     # przebudowuje CSS po każdym zapisie
 
 `compose.override.yaml` podpina lokalnie `theme/` do kontenera, więc zmiany widać po odświeżeniu strony.
 
+## Strona główna (edytowalna w Gutenbergu)
+
+Treść strony głównej to zwykła strona WordPressa, a nie kod. Szablon `templates/front-page.html` zawiera tylko nagłówek, treść strony i stopkę. Gotowy układ jest we wzorcu bloków `theme/patterns/landing.php`.
+
+Na nowej instalacji (raz):
+
+1. **Strony → Dodaj stronę** → w okienku wyboru wzorca wybierz **„Landing devops-wp”** → opublikuj.
+2. **Ustawienia → Czytanie → Strona główna wyświetla: Statyczną stronę** → wybierz tę stronę.
+
+Lokalnie to samo przez WP-CLI:
+
+```bash
+sed '1,/^?>$/d' theme/patterns/landing.php > /tmp/landing.html
+docker compose cp /tmp/landing.html wp:/tmp/landing.html
+ID=$(docker compose exec -T wp wp post create /tmp/landing.html --post_type=page \
+  --post_title="Strona główna" --post_status=publish --porcelain)
+docker compose exec -T wp wp option update show_on_front page
+docker compose exec -T wp wp option update page_on_front "$ID"
+```
+
+Nagłówek i stopka to części szablonu – edycja w **Wygląd → Edytor**. Po zmianie plików w `patterns/` podnieś `Version` w `theme/style.css`, bo WordPress trzyma listę wzorców w pamięci podręcznej.
+
 ## Potok CI/CD (`.github/workflows/ci-cd.yml`)
 
 | Krok | Co robi |

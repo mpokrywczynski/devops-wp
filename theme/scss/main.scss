@@ -41,7 +41,7 @@ $promien: 16px;
   }
 }
 
-.strona > * + * {
+.strona .wp-block-post-content > * + * {
   margin-top: $odstep * 2.5;
 }
 
@@ -183,13 +183,15 @@ $promien: 16px;
   font-size: 0.9rem;
 }
 
-// Plakietki z technologiami
+// Plakietki z technologiami (zwykła lista)
 .stos {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  padding: 0;
+  list-style: none;
 
-  span {
+  li {
     padding: 0.35rem 0.9rem;
     background: kolor(panel);
     border: 1px solid kolor(ramka);
