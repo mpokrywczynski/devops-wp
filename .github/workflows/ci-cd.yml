@@ -90,5 +90,5 @@ jobs:
           lftp --env-password -u "${{ secrets.FTP_USER }}" s6.kylos.pl -e "
             set ftp:ssl-force true;
             set ssl:verify-certificate yes;
-            mirror --reverse --delete --verbose theme/ /domains/devops.krywapo.kylos.pl/public_html/wp-content/themes/devops-wp/;
+            mirror --reverse --delete --verbose theme/ /devops.krywapo.kylos.pl/public_html/wp-content/themes/devops-wp/;
             quit"
