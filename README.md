@@ -38,7 +38,7 @@ npm run watch     # przebudowuje CSS po każdym zapisie
 | Build | obraz wielostopniowy: Node kompiluje Sass → WordPress + motyw, bez roota (port 8080) |
 | Test | `docker compose up --wait`, instalacja WP, strona i CSS muszą zwrócić 200 |
 | Skan | Trivy: krytyczne podatności, które mają poprawkę, zatrzymują potok |
-| Publikacja | obraz `ghcr.io/<repo>:<SHA commita>` (tylko `push`) |
+| Publikacja | `docker/build-push-action`: obraz `ghcr.io/<repo>:<SHA commita>` (tylko `push`) |
 | Wdrożenie | tylko `push` na `main`: motyw przez FTPS (`lftp mirror`) na Kylos |
 
 Sekrety w GitHubie (Settings → Secrets and variables → Actions): `FTP_USER`, `FTP_PASSWORD`.
