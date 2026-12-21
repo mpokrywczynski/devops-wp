@@ -9,6 +9,9 @@ RUN npm run build
 # Etap 2: oficjalny WordPress + nasz motyw + WP-CLI
 FROM wordpress:7.2.0-php8.3-apache
 
+# Łączy obraz w GHCR z repozytorium (uprawnienia i opis paczki)
+LABEL org.opencontainers.image.source="https://github.com/mpokrywczynski/devops-wp"
+
 COPY --from=wordpress:cli-2.12.0-php8.3 /usr/local/bin/wp /usr/local/bin/wp
 
 # Apache na porcie 8080, żeby mógł działać bez roota
