@@ -1,60 +1,178 @@
 // Źródło stylów. CI kompiluje je do assets/css/main.min.css.
-// Kolory pochodzą z theme.json (zmienne --wp--preset--color--*).
 $odstep: 1.5rem;
-$promien: 12px;
+$promien: 16px;
 
 @function kolor($nazwa) {
   @return var(--wp--preset--color--#{$nazwa});
 }
 
-.naglowek {
-  background: kolor(panel);
-  border-bottom: 1px solid kolor(ramka);
+.logo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
 
-  .naglowek-pasek {
-    padding: 1rem 0;
-  }
-
-  .wp-block-site-title a {
-    color: kolor(tekst);
-    font-weight: 700;
+  a {
+    color: inherit;
     text-decoration: none;
   }
-}
 
-.hero {
-  margin-top: $odstep * 2;
-  padding: $odstep * 2 !important;
-  background: kolor(akcent-jasny);
-  border-radius: $promien;
-
-  h1 {
-    margin-top: 0.25rem;
-    font-size: clamp(2rem, 5vw, 2.75rem);
+  span {
+    color: kolor(zolty);
   }
 }
 
-.etykieta {
-  color: kolor(akcent);
+// Ciemny, zaokrąglony pasek na górze
+.naglowek {
+  padding: 1rem 1rem 0;
+
+  .naglowek-pasek {
+    padding: 1rem 1.75rem;
+    background: kolor(ciemny);
+    border-radius: $promien;
+    color: kolor(bialy);
+  }
+
+  .naglowek-opis {
+    margin: 0;
+    color: #8f8f8f;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+}
+
+.strona > * + * {
+  margin-top: $odstep * 2.5;
+}
+
+// Ciemna sekcja powitalna jak okładka lekcji
+.hero {
+  margin-top: $odstep;
+  padding: ($odstep * 4) $odstep !important;
+  background: linear-gradient(160deg, kolor(ciemny-2), kolor(ciemny));
+  border-radius: $promien;
+  color: kolor(bialy);
+  text-align: center;
+
+  h1 {
+    margin: 1.25rem auto 1rem;
+    max-width: 14em;
+    color: kolor(bialy);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .hero-opis {
+    margin: 0 auto 2rem;
+    max-width: 36em;
+    color: #b5b5b5;
+    font-size: 1.1rem;
+  }
+
+  .is-style-outline .wp-block-button__link {
+    border: 2px solid kolor(bialy);
+    background: transparent;
+    color: kolor(bialy);
+  }
+}
+
+// Żółta pigułka nad tytułem
+.pigulka {
+  display: inline-block;
+  margin: 0;
+  padding: 0.4rem 1.1rem;
+  background: kolor(zolty);
+  border-radius: 999px;
+  color: kolor(ciemny);
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.liczby {
+  text-align: center;
+
+  .wp-block-column {
+    padding: $odstep;
+    border-bottom: 3px solid kolor(zolty);
+  }
+
+  p {
+    margin: 0;
+    color: kolor(przygaszony);
+  }
+
+  .liczba {
+    color: kolor(tekst);
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+}
+
+// Nagłówek sekcji z żółtą linią jak „Spis treści”
+.tytul-sekcji {
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid kolor(zolty);
+  font-size: 1.6rem;
+}
+
+.panel {
+  padding: ($odstep * 1.5) ($odstep * 1.5) $odstep !important;
+  background: kolor(panel);
+  border-radius: $promien;
+  scroll-margin-top: $odstep;
+}
+
+// Numerowane kroki z żółtymi kółkami
+.kroki {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: krok;
+
+  li {
+    position: relative;
+    padding: 1rem 0 1rem 3rem;
+    border-bottom: 1px solid kolor(ramka);
+    counter-increment: krok;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &::before {
+      content: counter(krok);
+      position: absolute;
+      top: 0.95rem;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      background: kolor(zolty);
+      border-radius: 50%;
+      color: kolor(ciemny);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  }
 }
 
 .karty .wp-block-column {
   padding: $odstep;
   background: kolor(panel);
-  border: 1px solid kolor(ramka);
+  border-top: 4px solid kolor(zolty);
   border-radius: $promien;
 
   h3 {
     margin-top: 0;
-    color: kolor(akcent);
+    font-size: 1.15rem;
   }
 
   p {
     margin-bottom: 0;
+    color: kolor(przygaszony);
   }
 }
 
@@ -62,17 +180,54 @@ $promien: 12px;
   padding: $odstep;
   border-radius: $promien;
   overflow-x: auto;
+  font-size: 0.9rem;
 }
 
-.przypis {
-  color: kolor(przygaszony);
-  font-size: 0.9rem;
+// Plakietki z technologiami
+.stos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  span {
+    padding: 0.35rem 0.9rem;
+    background: kolor(panel);
+    border: 1px solid kolor(ramka);
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+}
+
+.cta {
+  padding: ($odstep * 3) $odstep !important;
+  background: kolor(ciemny);
+  border-radius: $promien;
+  color: #b5b5b5;
+  text-align: center;
+
+  h2 {
+    margin-top: 0;
+    color: kolor(bialy);
+  }
 }
 
 .stopka {
   margin-top: $odstep * 3;
-  padding: $odstep 0;
-  border-top: 1px solid kolor(ramka);
-  color: kolor(przygaszony);
+  padding: $odstep;
+  background: kolor(ciemny);
+  color: #8f8f8f;
   font-size: 0.875rem;
+
+  p {
+    margin: 0;
+  }
+
+  .logo {
+    color: kolor(bialy);
+    font-size: 1rem;
+  }
+
+  a {
+    color: kolor(zolty);
+  }
 }

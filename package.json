@@ -3,9 +3,12 @@
   "private": true,
   "scripts": {
     "build": "sass theme/scss/main.scss theme/assets/css/main.min.css --style=compressed --no-source-map",
-    "watch": "sass theme/scss/main.scss theme/assets/css/main.min.css --style=compressed --no-source-map --watch --poll"
+    "watch": "sass theme/scss/main.scss theme/assets/css/main.min.css --style=compressed --no-source-map --watch"
   },
   "devDependencies": {
     "sass": "2.2.0"
+  },
+  "volta": {
+    "node": "24.24.0"
   }
 }

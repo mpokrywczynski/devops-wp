@@ -3,18 +3,52 @@
   "version": 3,
   "settings": {
     "appearanceTools": true,
-    "layout": { "contentSize": "880px", "wideSize": "1100px" },
+    "layout": {
+      "contentSize": "1000px",
+      "wideSize": "1200px"
+    },
     "color": {
       "palette": [
-        { "slug": "tlo", "color": "#f6f7fb", "name": "Tło" },
-        { "slug": "panel", "color": "#ffffff", "name": "Panel" },
-        { "slug": "tekst", "color": "#1d2330", "name": "Tekst" },
-        { "slug": "przygaszony", "color": "#5d6678", "name": "Tekst przygaszony" },
-        { "slug": "ramka", "color": "#e2e6ef", "name": "Ramka" },
-        { "slug": "akcent", "color": "#2f6fde", "name": "Akcent" },
-        { "slug": "akcent-jasny", "color": "#e8f0ff", "name": "Akcent jasny" },
-        { "slug": "kod", "color": "#0f1724", "name": "Tło kodu" },
-        { "slug": "kod-tekst", "color": "#e6edf7", "name": "Tekst kodu" }
+        {
+          "slug": "ciemny",
+          "color": "#1b1b1b",
+          "name": "Ciemny"
+        },
+        {
+          "slug": "ciemny-2",
+          "color": "#262626",
+          "name": "Ciemny jaśniejszy"
+        },
+        {
+          "slug": "zolty",
+          "color": "#ffd60a",
+          "name": "Żółty"
+        },
+        {
+          "slug": "panel",
+          "color": "#f1f2f4",
+          "name": "Panel"
+        },
+        {
+          "slug": "bialy",
+          "color": "#ffffff",
+          "name": "Biały"
+        },
+        {
+          "slug": "tekst",
+          "color": "#1d1d1f",
+          "name": "Tekst"
+        },
+        {
+          "slug": "przygaszony",
+          "color": "#6b6f76",
+          "name": "Tekst przygaszony"
+        },
+        {
+          "slug": "ramka",
+          "color": "#e4e5e8",
+          "name": "Ramka"
+        }
       ]
     },
     "typography": {
@@ -22,7 +56,7 @@
         {
           "slug": "system",
           "name": "Systemowa",
-          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
         },
         {
           "slug": "mono",
@@ -34,7 +68,7 @@
   },
   "styles": {
     "color": {
-      "background": "var(--wp--preset--color--tlo)",
+      "background": "var(--wp--preset--color--bialy)",
       "text": "var(--wp--preset--color--tekst)"
     },
     "typography": {
@@ -42,23 +76,39 @@
       "lineHeight": "1.6"
     },
     "elements": {
-      "link": { "color": { "text": "var(--wp--preset--color--akcent)" } },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--tekst)"
+        }
+      },
       "button": {
         "color": {
-          "background": "var(--wp--preset--color--akcent)",
-          "text": "var(--wp--preset--color--panel)"
+          "background": "var(--wp--preset--color--zolty)",
+          "text": "var(--wp--preset--color--ciemny)"
         },
-        "border": { "radius": "8px" }
+        "border": {
+          "radius": "999px"
+        },
+        "typography": {
+          "fontWeight": "700"
+        }
       },
-      "heading": { "typography": { "lineHeight": "1.25" } }
+      "heading": {
+        "typography": {
+          "lineHeight": "1.2",
+          "fontWeight": "700"
+        }
+      }
     },
     "blocks": {
       "core/code": {
         "color": {
-          "background": "var(--wp--preset--color--kod)",
-          "text": "var(--wp--preset--color--kod-tekst)"
+          "background": "var(--wp--preset--color--ciemny)",
+          "text": "var(--wp--preset--color--panel)"
         },
-        "typography": { "fontFamily": "var(--wp--preset--font-family--mono)" }
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--mono)"
+        }
       }
     }
   }

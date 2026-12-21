@@ -1,20 +1,20 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group"><!-- wp:group {"tagName":"section","className":"hero","layout":{"type":"constrained"}} -->
-<section class="wp-block-group hero"><!-- wp:paragraph {"className":"etykieta"} -->
-<p class="etykieta">Projekt dyplomowy DevOps</p>
+<!-- wp:group {"tagName":"main","className":"strona","layout":{"type":"constrained"}} -->
+<main class="wp-block-group strona"><!-- wp:group {"tagName":"section","className":"hero","layout":{"type":"constrained"}} -->
+<section class="wp-block-group hero"><!-- wp:paragraph {"className":"pigulka"} -->
+<p class="pigulka">Projekt dyplomowy</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Od commita do działającej strony</h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p>Każda zmiana w repozytorium przechodzi przez potok: sprawdzenie kodu, budowę obrazu, testy, skan bezpieczeństwa i wdrożenie. Bez ręcznego wgrywania plików.</p>
+<!-- wp:paragraph {"className":"hero-opis"} -->
+<p class="hero-opis">Każda zmiana w repozytorium przechodzi przez automatyczny potok: sprawdzenie kodu, budowę obrazu, test, skan bezpieczeństwa i wdrożenie. Bez ręcznego wgrywania plików.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://github.com/mpokrywczynski/devops-wp">Zobacz kod na GitHubie</a></div>
 <!-- /wp:button -->
@@ -25,8 +25,72 @@
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Co tu działa</h2>
+<!-- wp:columns {"className":"liczby"} -->
+<div class="wp-block-columns liczby"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"className":"liczba"} -->
+<p class="liczba">6</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>etapów potoku przy każdym pushu</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"className":"liczba"} -->
+<p class="liczba">1</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>komenda, żeby uruchomić całość lokalnie</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"className":"liczba"} -->
+<p class="liczba">0</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>haseł i kluczy w repozytorium</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"tagName":"section","className":"panel","layout":{"type":"constrained"}} -->
+<section class="wp-block-group panel" id="potok"><!-- wp:heading {"className":"tytul-sekcji"} -->
+<h2 class="wp-block-heading tytul-sekcji">Jak działa potok</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true,"className":"kroki"} -->
+<ol class="wp-block-list kroki"><!-- wp:list-item -->
+<li><strong>Lint</strong> – hadolint sprawdza Dockerfile, PHP sprawdza składnię motywu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Build</strong> – obraz wielostopniowy: Node kompiluje Sass do CSS, a do WordPressa trafia tylko gotowy motyw.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Test</strong> – stos startuje w potoku, WordPress się instaluje, a strona i style muszą odpowiedzieć kodem 200.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Skan</strong> – Trivy zatrzymuje potok przy krytycznej podatności, która ma poprawkę.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Publikacja</strong> – obraz trafia do rejestru GHCR z tagiem równym SHA commita.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Wdrożenie</strong> – tylko push na <code>main</code>. Gałęzie boczne się budują i testują, ale nie wdrażają.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+
+<!-- wp:heading {"className":"tytul-sekcji"} -->
+<h2 class="wp-block-heading tytul-sekcji">Co tu działa</h2>
 <!-- /wp:heading -->
 
 <!-- wp:columns {"className":"karty"} -->
@@ -36,42 +100,60 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Oficjalny obraz WordPressa z dołożonym motywem. Budowany wielostopniowo, działa bez uprawnień roota.</p>
+<p>Oficjalny obraz WordPressa z dołożonym motywem. Apache na porcie 8080, bez uprawnień roota.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">CI/CD</h3>
+<h3 class="wp-block-heading">Infrastruktura w kodzie</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>GitHub Actions: lint, test strony, skan Trivy i publikacja obrazu do rejestru z tagiem commita.</p>
+<p>Wersje, konfiguracja i potok są w Gicie. Sekrety żyją w GitHubie, nie w plikach.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Dane</h3>
+<h3 class="wp-block-heading">Dane osobno</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Wdrażany jest tylko kod. Baza danych i przesłane pliki żyją osobno i są chronione kopiami zapasowymi.</p>
+<p>Wdrażany jest tylko kod. Baza i przesłane pliki są poza obrazem i chronione kopiami zapasowymi.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:heading {"anchor":"potok"} -->
-<h2 class="wp-block-heading" id="potok">Potok w jednej linijce</h2>
+<!-- wp:heading {"className":"tytul-sekcji"} -->
+<h2 class="wp-block-heading tytul-sekcji">Uruchom lokalnie</h2>
 <!-- /wp:heading -->
 
 <!-- wp:code -->
-<pre class="wp-block-code"><code>git push → lint → build → test → skan → publikacja → wdrożenie</code></pre>
+<pre class="wp-block-code"><code>git clone https://github.com/mpokrywczynski/devops-wp.git &amp;&amp; cd devops-wp
+cp .env.example .env
+docker compose up -d --build    # http://localhost:8080</code></pre>
 <!-- /wp:code -->
 
-<!-- wp:paragraph {"className":"przypis"} -->
-<p class="przypis">Gałęzie boczne tylko się budują i testują. Wdrożenie uruchamia wyłącznie push na <code>main</code>.</p>
-<!-- /wp:paragraph --></main>
+<!-- wp:paragraph {"className":"stos"} -->
+<p class="stos"><span>WordPress 7.2</span><span>PHP 8.3</span><span>MariaDB 12.3</span><span>Docker</span><span>GitHub Actions</span><span>Trivy</span><span>GHCR</span><span>Sass</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"tagName":"section","className":"cta","layout":{"type":"constrained"}} -->
+<section class="wp-block-group cta"><!-- wp:heading -->
+<h2 class="wp-block-heading">Kod jest otwarty</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Repozytorium, potok i historia zmian są publiczne. Można je sklonować i postawić od zera.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://github.com/mpokrywczynski/devops-wp">Przejdź do repozytorium</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></section>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
