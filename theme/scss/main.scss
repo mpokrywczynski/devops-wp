@@ -1,15 +1,78 @@
 // Źródło stylów. CI kompiluje je do assets/css/main.min.css.
+// Kolory pochodzą z theme.json (zmienne --wp--preset--color--*).
 $odstep: 1.5rem;
+$promien: 12px;
+
+@function kolor($nazwa) {
+  @return var(--wp--preset--color--#{$nazwa});
+}
 
 .naglowek {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: $odstep 0;
+  background: kolor(panel);
+  border-bottom: 1px solid kolor(ramka);
+
+  .naglowek-pasek {
+    padding: 1rem 0;
+  }
+
+  .wp-block-site-title a {
+    color: kolor(tekst);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.hero {
+  margin-top: $odstep * 2;
+  padding: $odstep * 2 !important;
+  background: kolor(akcent-jasny);
+  border-radius: $promien;
+
+  h1 {
+    margin-top: 0.25rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+  }
+}
+
+.etykieta {
+  color: kolor(akcent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.karty .wp-block-column {
+  padding: $odstep;
+  background: kolor(panel);
+  border: 1px solid kolor(ramka);
+  border-radius: $promien;
+
+  h3 {
+    margin-top: 0;
+    color: kolor(akcent);
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.wp-block-code {
+  padding: $odstep;
+  border-radius: $promien;
+  overflow-x: auto;
+}
+
+.przypis {
+  color: kolor(przygaszony);
+  font-size: 0.9rem;
 }
 
 .stopka {
-  margin-top: $odstep * 2;
+  margin-top: $odstep * 3;
   padding: $odstep 0;
+  border-top: 1px solid kolor(ramka);
+  color: kolor(przygaszony);
   font-size: 0.875rem;
 }

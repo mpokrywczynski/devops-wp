@@ -2,17 +2,64 @@
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
   "settings": {
-    "layout": { "contentSize": "720px", "wideSize": "1100px" },
+    "appearanceTools": true,
+    "layout": { "contentSize": "880px", "wideSize": "1100px" },
     "color": {
       "palette": [
-        { "slug": "tlo", "color": "#ffffff", "name": "Tło" },
-        { "slug": "tekst", "color": "#1d2327", "name": "Tekst" },
-        { "slug": "akcent", "color": "#2271b1", "name": "Akcent" }
+        { "slug": "tlo", "color": "#f6f7fb", "name": "Tło" },
+        { "slug": "panel", "color": "#ffffff", "name": "Panel" },
+        { "slug": "tekst", "color": "#1d2330", "name": "Tekst" },
+        { "slug": "przygaszony", "color": "#5d6678", "name": "Tekst przygaszony" },
+        { "slug": "ramka", "color": "#e2e6ef", "name": "Ramka" },
+        { "slug": "akcent", "color": "#2f6fde", "name": "Akcent" },
+        { "slug": "akcent-jasny", "color": "#e8f0ff", "name": "Akcent jasny" },
+        { "slug": "kod", "color": "#0f1724", "name": "Tło kodu" },
+        { "slug": "kod-tekst", "color": "#e6edf7", "name": "Tekst kodu" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "system",
+          "name": "Systemowa",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        {
+          "slug": "mono",
+          "name": "Monospace",
+          "fontFamily": "ui-monospace, 'Cascadia Code', Consolas, monospace"
+        }
       ]
     }
   },
   "styles": {
-    "color": { "background": "var(--wp--preset--color--tlo)", "text": "var(--wp--preset--color--tekst)" },
-    "elements": { "link": { "color": { "text": "var(--wp--preset--color--akcent)" } } }
+    "color": {
+      "background": "var(--wp--preset--color--tlo)",
+      "text": "var(--wp--preset--color--tekst)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--system)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": { "color": { "text": "var(--wp--preset--color--akcent)" } },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--akcent)",
+          "text": "var(--wp--preset--color--panel)"
+        },
+        "border": { "radius": "8px" }
+      },
+      "heading": { "typography": { "lineHeight": "1.25" } }
+    },
+    "blocks": {
+      "core/code": {
+        "color": {
+          "background": "var(--wp--preset--color--kod)",
+          "text": "var(--wp--preset--color--kod-tekst)"
+        },
+        "typography": { "fontFamily": "var(--wp--preset--font-family--mono)" }
+      }
+    }
   }
 }

@@ -1,0 +1,77 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group"><!-- wp:group {"tagName":"section","className":"hero","layout":{"type":"constrained"}} -->
+<section class="wp-block-group hero"><!-- wp:paragraph {"className":"etykieta"} -->
+<p class="etykieta">Projekt dyplomowy DevOps</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Od commita do działającej strony</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Każda zmiana w repozytorium przechodzi przez potok: sprawdzenie kodu, budowę obrazu, testy, skan bezpieczeństwa i wdrożenie. Bez ręcznego wgrywania plików.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://github.com/mpokrywczynski/devops-wp">Zobacz kod na GitHubie</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#potok">Jak działa potok</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></section>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Co tu działa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"className":"karty"} -->
+<div class="wp-block-columns karty"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kontenery</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Oficjalny obraz WordPressa z dołożonym motywem. Budowany wielostopniowo, działa bez uprawnień roota.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">CI/CD</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>GitHub Actions: lint, test strony, skan Trivy i publikacja obrazu do rejestru z tagiem commita.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Dane</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Wdrażany jest tylko kod. Baza danych i przesłane pliki żyją osobno i są chronione kopiami zapasowymi.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:heading {"anchor":"potok"} -->
+<h2 class="wp-block-heading" id="potok">Potok w jednej linijce</h2>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>git push → lint → build → test → skan → publikacja → wdrożenie</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph {"className":"przypis"} -->
+<p class="przypis">Gałęzie boczne tylko się budują i testują. Wdrożenie uruchamia wyłącznie push na <code>main</code>.</p>
+<!-- /wp:paragraph --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
